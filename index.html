@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robinhood Clone(P)</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+        width: 100%;
+        }
+        
+
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        nav {
+            z-index: 10;
+            position: sticky;
+            top: 0;
+            background-color: #000;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .navdiv {
+            display: flex;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px 20px;
+        }
+
+        .image {
+            width: 120px;
+            height: auto;
+            display: block;
+            margin-right: 20px;
+        }
+
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        .spacer {
+            flex-grow: 1;
+            min-width: 20px;
+        }
+
+        ul li {
+            padding: 10px 12px;
+            position: relative;
+            font-weight: 500;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            transition: color 0.2s ease;
+        }
+
+        ul li:hover {
+            color: greenyellow;
+            cursor: pointer;
+        }
+
+        .country-flag {
+            width: 16px;
+            height: 16px;
+            vertical-align: middle;
+            margin-right: 5px;
+            border-radius: 50%;
+        }
+
+        .drop-down,
+        .drop-down2 {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #1a1a1a;
+            min-width: 180px;
+            box-shadow: 0px 5px 15px 0px rgba(0, 0, 0, 0.7);
+            z-index: 20;
+            border-radius: 5px;
+            padding: 5px 0;
+        }
+
+        ul li:hover>.drop-down,
+        ul li:hover>.drop-down2 {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .drop-down ul,
+        .drop-down2 ul {
+            display: block;
+            width: 100%;
+        }
+
+        .drop-down ul li,
+        .drop-down2 ul li {
+            display: block;
+            width: 100%;
+            padding: 10px 15px;
+            text-align: left;
+            font-weight: 400;
+            font-size: 15px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .drop-down ul li:hover,
+        .drop-down2 ul li:hover {
+            background-color: #2a2a2a;
+            color: #00c07d;
+        }
+
+        .log,
+        .sign {
+            border-radius: 20px;
+            height: 35px;
+            width: 90px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            margin-left: 10px;
+            transition: opacity 0.2s ease;
+        }
+
+        .log {
+            background-color: transparent;
+            border: 1px solid #fff;
+            color: #fff;
+        }
+
+        .sign {
+            background-color: greenyellow;
+            border: 1px solid greenyellow;
+            color: #000;
+        }
+
+        .log:hover,
+        .sign:hover {
+            opacity: 0.8;
+        }
+
+        .first {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        #background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .mainfirst {
+            z-index: 2;
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .date,
+        .term {
+            color: grey;
+            margin-top: 0px;
+            font-size: 14px;
+            padding-top: 20px;
+        }
+
+        .intro {
+            font-weight: 700;
+            font-size: 4em;
+            color: goldenrod;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+            margin-top: 5px;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .first h5 {
+            font-size: 18px;
+            font-weight: 400;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .Gold {
+            border-radius: 20px;
+            height: 45px;
+            width: 120px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            background-color: white;
+            color: black;
+            border: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .Gold:hover {
+            background-color: goldenrod
+        }
+
+
+        .second {
+            background-image: url(https://images.ctfassets.net/ilblxxee70tt/4AMLNM2FP37FHghha7757l/c29e98a9b5a31535a7333855183dca7b/wide_homepage_investing_4k_3.jpeg);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #000;
+            width: 100%;
+            height: 800px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            position: relative;
+        }
+
+        .background-overlay-content {
+            z-index: 2;
+            text-align: center;
+            max-width: 600px;
+            padding: 20px;
+        }
+
+        .background-overlay-content h1 {
+            font-size: 3em;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-top: 0;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        .cta-overlay {
+            background-color: greenyellow;
+            border: 2px solid greenyellow;
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: opacity 0.2s;
+        }
+
+        .tools {
+            color: greenyellow;
+        }
+
+        .third {
+            background-image: url(chain\ org.jpg);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            max-width: 1500px;
+            height: 800px;
+            margin: 0 auto;
+        }
+
+        .third-content {
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: 10%;
+            color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .start {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #000;
+            padding-top: 190px;
+            font-size: 50px;
+            font-weight: lighter;
+        }
+
+        .third p {
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .risk {
+            color: grey;
+            margin-top: 10px;
+            font-size: 10px;
+        }
+
+        .more {
+            background-color: black;
+            border: 2px solid black;
+            color: wheat;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: opacity 0.2s;
+        }
+
+        .fourth {
+            background-image: url(https://images.ctfassets.net/ilblxxee70tt/54Guv4y5evT0ZpKTaC09c1/391b135f648b2582deff63a48ef63c10/RH25_Strategiespromo_wide_homepage_hero_4k.jpeg);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            max-width: 1500px;
+            height: 800px;
+            margin: 0 auto;
+        }
+
+        .logob {
+            padding-top: 150px;
+            padding-left: 100px;
+        }
+
+        .portfolio {
+            padding-left: 100px;
+        }
+
+        .para {
+            padding-left: 100px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background-color: greenyellow;
+            border: 2px solid greenyellow;
+            color: #000;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: opacity 0.2s;
+        }
+
+        .fifth {
+            background-color: rgb(12, 0, 0);
+            max-width: 1500px;
+            height: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .protection {
+            padding-top: 70px;
+            font-weight: lighter;
+            color: white;
+            font-size: 50px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+            text-align: center;
+        }
+
+        .btn1 {
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: opacity 0.2s;
+            height: 50px;
+            width: 350px;
+            background: #1a1a1a;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btnn {
+            display: flex;
+            justify-content: center;
+            padding-top: 20px;
+        }
+
+        .img1,
+        .feature-row {
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            margin-top: 50px;
+            text-align: center;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .security-feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 200px;
+        }
+
+        .box,
+        .fire,
+        .feature-row p {
+            color: white;
+            font-size: 16px;
+            line-height: 1.5;
+            margin-top: 10px;
+            background-color: transparent;
+            border: none;
+            padding: 0;
+            font-weight: 400;
+            cursor: default;
+        }
+
+        .guarantee {
+            padding-top: 0px;
+            padding-left: 550px;
+            font-weight: lighter;
+            color: white;
+            font-size: 50px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+
+        }
+
+        .sixth {
+            background-color: greenyellow;
+            width: 1500px;
+            height: 800px; 
+            margin: 0 auto;
+        }
+
+        .app {
+            padding-top: 10px;
+            padding-left: 430px;
+            font-weight: 400;
+            color: black;
+            font-size: 45px;
+        }
+
+        .sixth p {
+            padding-left: 400px;
+            font-size: 20px;
+            color: black;
+        }
+        .btn2 {
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: opacity 0.2s;
+            height: 50px;
+            width: 350px;
+            background: black;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btnn1 {
+            display: flex;
+            justify-content: center;
+            padding-top: 40px;
+        }
+
+        .photo {
+            display: flex;
+            justify-content: center;
+            padding-top: 70px;
+        }
+
+        .seventh {
+            position: relative; 
+            max-width: 1500px;
+            height: 600px;
+            margin: 0 auto;
+            overflow: hidden; 
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        #seventh-background-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: 1; 
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        .seventh h1,
+        .seventh .btn {
+            position: relative;
+            z-index: 2;
+        }
+
+        .seventh h1 {
+            font-size: 3em;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            color: #fff;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+            padding-top: 0;
+        }
+        .eighth {
+            background-color: greenyellow;
+            width: 1500px;
+            height: 400px; 
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .eighth h1 {
+            font-size:180px;
+            color: black;
+            font-weight: normal;
+            padding-left: 0px;
+        }   
+    </style>
+</head>
+
+
+<body>
+    <nav>
+        <div class="navdiv">
+            <div class="logo">
+                <img class="image" src="https://blog.logomyway.com/wp-content/uploads/2022/02/robinhood-logo.jpg"
+                    alt="Robinhood Logo">
+            </div>
+            <ul>
+                <li>What we offer
+                    <div class="drop-down">
+                        <ul>
+                            <li>Crypto</li>
+                            <li>Banking</li>
+                            <li>Investing</li>
+                            <li>Retirement</li>
+                            <li>Options</li>
+                            <li>Credit Card</li>
+                        </ul>
+                    </div>
+                </li>
+                <li>Strategies</li>
+                <li>Learn</li>
+                <li>Support</li>
+
+                <li class="spacer"></li>
+
+                <li>
+                    <img class="country-flag" src="https://cdn-icons-png.flaticon.com/128/1246/1246297.png"
+                        alt="US Flag">US
+                    <div class="drop-down2">
+                        <ul>
+                            <li>UK</li>
+                            <li>EU</li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <button class="log" type="button">Log In</button>
+                </li>
+                <li>
+                    <button class="sign" type="button">Sign Up</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="first">
+        <video id="background" autoplay loop muted playsinline
+            src="https://videos.ctfassets.net/ilblxxee70tt/dRqnAiJNys5Foa8yLZc9l/bc5c73d75c29fc28a7602034b1870d73/2560x1080_v3.webm"></video>
+
+        <div class="mainfirst">
+            <h3 class="date">October 14-27</h3>
+            <h1 class="intro">A million reasons <br>to go Gold</h1>
+            <h5>Your piece of \$1,000,000 is waiting to claim. Only with Robinhood Gold <br> (\$5/month).</h5>
+            <button class="Gold" type="button">Go Gold</button>
+            <h6 class="term">ⓘ Terms and subscription apply</h6>
+        </div>
+    </div>
+
+    <div class="second">
+        <div class="background-overlay-content">
+            <h1 class="tools">Intuitive trading tools</h1>
+            <h2>Build your strategy and track market trends, seamlessly.</h2>
+            <button class="cta-overlay" type="button">Learn More</button>
+        </div>
+    </div>
+
+    <div class="third">
+        <div class="third-content">
+
+            <h1 class="start">Robinhood <br><br>Get started with <br>Robinhood Crypto <br> trade Crypto 24/7</h1>
+            <p>
+                Start with as little as $1. Buy, sell, and transfer BTC, ETH, XRP, SOL, DOGE, SHIB, and more.
+            </p>
+            <p class="risk">ⓘ Crypto Risk Disclosures</p>
+            <button class="more" type="button">Learn More</button>
+
+        </div>
+    </div>
+
+    <div class="fourth">
+        <h1 class="logob">Robinhood Strategies</h1><br><br>
+        <h1 class="portfolio">Your portfolio, handled <br> by the pros</h1>
+        <p class="para">Get timely market insights with an expert-managed portfolio <br> that proactively adjusts your
+            investments.
+            Robinhood Gold <br> members get zero management fees on every dollar over <br>\$100K. <br><br> apply. Gold
+            subscription \$5/month. <br><br><br>
+            <button class="btn" type="button">Get started</button>
+        </p>
+    </div>
+
+    <div class="fifth">
+        <h1 class="protection">Robinhood Protection <br> Guarantee</h1>
+        <div class="btnn">
+            <button class="btn1" type="button">Learn more about our commitments</button>
+        </div>
+
+        <div class="img1">
+            <div class="security-feature">
+                <img src="illo_secure.svg" alt="Secure Icon" width="100">
+                <p class="box">We work hard to keep your <br> data safe and secure.</p>
+            </div>
+            <div class="security-feature">
+                <img src="illo_protect.svg" alt="Protect Icon" width="100">
+                <p class="fire">We protect your account from <br> unauthorized activity.</p>
+            </div>
+        </div>
+
+        <div class="feature-row">
+            <div class="security-feature">
+                <img src="illo_multi-factor.svg" alt="Multi-Factor Icon" width="100">
+                <p class="more">We provide multi-factor <br> authentication on accounts.</p>
+            </div>
+            <div class="security-feature">
+                <img src="illo_247.svg" alt="24/7 Icon" width="100">
+                <p class="block">We've got your back. We're available to you 24/7.</p>
+            </div>
+        </div>
+    </div> 
+    <div class="sixth">
+        <h1 class="app">Become a better investor <br> on the go, right in the app</h1>
+        <p>Here's a preview of the things you can learn when you sign up.</p>
+        <div class="btnn1">
+            <button class="btn2" type="button">Learn more about our commitments</button>
+        </div>
+        <div class="photo">
+            <img src="why invest.png" alt="">
+        </div>
+    </div> 
+    <div class="seventh">
+        <video id="seventh-background-video" autoplay loop muted playsinline
+            src="https://videos.ctfassets.net/ilblxxee70tt/3r1UZhjsj4AexVmCH9hrfH/1e7b93b16249b7ef73025a31d4cfae38/Dotcom_NewGeneration_Animation_WEB.webm"></video>
+        <h1>Join a new generation <br> of investors</h1>
+        <div class="btnn">
+        <button class="btn" type="button">Get Started</button></div>
+    </div>
+    <div class="eighth">
+        <h1>ROBINHOOD</h1>
+    </div>
+ </body>
+
+</html>
